@@ -1,7 +1,7 @@
 # Stack scores.jimmydore.fr — un seul service Node.
-# Pas de ports publiés : le trafic arrive via le Caddy partagé (stack ravetycoon)
+# Pas de ports publiés : le trafic arrive via le Caddy partagé (réseau externe `edge`)
 # qui fait le TLS et reverse-proxy vers scores-web:3000 sur le réseau Docker
-# `ravetycoon_default`.
+# `edge`.
 #
 # ATTENTION : le service est préfixé `scores-` à dessein. Le réseau est partagé
 # avec la stack ravetycoon, qui expose déjà les alias DNS `web` et `api` ; un
@@ -34,8 +34,8 @@ services:
     volumes:
       - /root/scores-data:/data
     networks:
-      - ravetycoon_default
+      - edge
 
 networks:
-  ravetycoon_default:
+  edge:
     external: true
