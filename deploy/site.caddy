@@ -1,0 +1,8 @@
+# Route publique de scores. Installée par le déploiement (vps-infra
+# edge/deploy-project → edge-route) dans le Caddy public (stack edge), sous le
+# nom scores.caddy, après `caddy validate`, puis Caddy est rechargé à chaud.
+# Domaines autorisés : DOMAINS de /etc/deploy-projects/scores.conf.
+# scores — service scores-web sur le port interne 3000.
+scores.jimmydore.fr {
+	reverse_proxy scores-web:3000
+}
